@@ -1,6 +1,6 @@
-# Product and Customer Insights Agent
+# A2UI Web App Render
 
-A visual **VIP Associate & Teammate Dashboard** designed for customer analytics, loyalty tracking, and AI-assisted retail agent interactions.
+A visual **VIP Associate & Teammate Dashboard** designed for customer analytics, loyalty tracking, and AI-assisted retail agent interactions built with A2UI web application rendering.
 
 🌐 **Live Demo**: [https://dsg-customer-insights.surge.sh](https://dsg-customer-insights.surge.sh)
 

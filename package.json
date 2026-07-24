@@ -1,7 +1,7 @@
 {
-  "name": "product-and-customer-insights-agent",
+  "name": "a2ui-web-app-render",
   "version": "1.0.0",
-  "description": "Product and Customer Insights Agent Dashboard",
+  "description": "A2UI Web App Render Dashboard",
   "main": "index.html",
   "scripts": {
     "start": "npx serve .",
@@ -9,7 +9,7 @@
   },
   "keywords": [
     "a2ui",
-    "customer-insights",
+    "web-app",
     "dashboard",
     "gemini-enterprise"
   ],
