@@ -1,7 +1,7 @@
 {
-  "name": "dsg-customer-insights-app",
+  "name": "product-and-customer-insights-agent",
   "version": "1.0.0",
-  "description": "DSG VIP Customer Insights & Teammate A2UI Dashboard",
+  "description": "Product and Customer Insights Agent Dashboard",
   "main": "index.html",
   "scripts": {
     "start": "npx serve .",
@@ -9,7 +9,6 @@
   },
   "keywords": [
     "a2ui",
-    "dsg",
     "customer-insights",
     "dashboard",
     "gemini-enterprise"

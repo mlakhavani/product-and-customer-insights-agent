@@ -1,6 +1,6 @@
-# DSG VIP Customer Insights A2UI Application
+# Product and Customer Insights Agent
 
-A visual **VIP Associate & Teammate Dashboard** designed for Dick's Sporting Goods (DSG) customer analytics, loyalty tracking, and AI-assisted retail agent interactions.
+A visual **VIP Associate & Teammate Dashboard** designed for customer analytics, loyalty tracking, and AI-assisted retail agent interactions.
 
 🌐 **Live Demo**: [https://dsg-customer-insights.surge.sh](https://dsg-customer-insights.surge.sh)
 
