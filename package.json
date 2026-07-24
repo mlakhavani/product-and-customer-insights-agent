@@ -1,0 +1,19 @@
+{
+  "name": "dsg-customer-insights-app",
+  "version": "1.0.0",
+  "description": "DSG VIP Customer Insights & Teammate A2UI Dashboard",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "deploy": "npx surge . dsg-customer-insights.surge.sh"
+  },
+  "keywords": [
+    "a2ui",
+    "dsg",
+    "customer-insights",
+    "dashboard",
+    "gemini-enterprise"
+  ],
+  "author": "mlakhavani",
+  "license": "ISC"
+}

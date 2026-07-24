@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Enterprise - VIP Associate Dashboard (A2UI)</title>
+    <!-- Tailwind CSS for modern look -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for sleek retail/sport icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* Slate 900 for modern dark mode UI */
+        }
+        /* Custom scrollbars for clean look */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        /* Soft pulse animation for notifications */
+        @keyframes soft-pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .8; transform: scale(1.02); }
+        }
+        .pulse-highlight {
+            animation: soft-pulse 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- Top Navigation Header -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+            <div class="bg-gradient-to-tr from-blue-600 to-indigo-500 p-2 rounded-xl text-white shadow-lg shadow-indigo-500/20">
+                <i class="fa-solid fa-sparkles text-lg animate-pulse"></i>
+            </div>
+            <div>
+                <h1 class="text-sm font-bold tracking-wide uppercase text-indigo-400">Gemini Enterprise</h1>
+                <p class="text-xs text-slate-400">In-Store VIP Associate Clienteling (A2UI Mode)</p>
+            </div>
+        </div>
+        
+        <!-- Quick Demo Walkthrough Helper -->
+        <div class="flex items-center space-x-2">
+            <span class="text-xs font-semibold bg-emerald-500/10 text-emerald-400 px-3 py-1.5 rounded-full border border-emerald-500/20 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Live Demo Sandbox
+            </span>
+        </div>
+    </header>
+
+    <!-- Main Workspace Split Panel -->
+    <main class="flex-1 max-w-[1600px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 p-4 md:p-6">
+        
+        <!-- LEFT PANEL: Simulated Gemini Enterprise Agent (GEA) (5 cols on large screens) -->
+        <section class="lg:col-span-5 flex flex-col bg-slate-950 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden h-[calc(100vh-140px)] min-h-[550px]">
+            <!-- Agent Header -->
+            <div class="p-4 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="relative">
+                        <div class="w-10 h-10 rounded-full bg-indigo-900/50 flex items-center justify-center border border-indigo-500/30">
+                            <i class="fa-solid fa-robot text-indigo-400 text-lg"></i>
+                        </div>
+                        <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-slate-950"></span>
+                    </div>
+                    <div>
+                        <h2 class="text-sm font-semibold">Comparison Shopping Agent</h2>
+                        <p class="text-[11px] text-slate-400">Active • Connected to BigQuery Inventory</p>
+                    </div>
+                </div>
+                <!-- Demo Guide Button -->
+                <button onclick="triggerDemoReset()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1.5 rounded-lg border border-slate-700 transition flex items-center gap-1">
+                    <i class="fa-solid fa-rotate-right"></i> Reset Story
+                </button>
+            </div>
+
+            <!-- Chat Message Feed -->
+            <div id="chat-feed" class="flex-1 p-4 overflow-y-auto space-y-4 text-sm">
+                
+                <!-- Welcome system message -->
+                <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 rounded-full bg-indigo-900/40 border border-indigo-500/20 flex items-center justify-center shrink-0 mt-0.5">
+                        <span class="text-xs text-indigo-400 font-bold">GE</span>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 p-3 rounded-2xl rounded-tl-none max-w-[85%]">
+                        <p class="text-slate-300 leading-relaxed text-xs">
+                            Welcome! Bring a customer up-to-speed instantly. Use this agent tool to <strong class="text-indigo-400">Compare Photos</strong> or search matching customer profiles by <strong class="text-indigo-400">Phone Number</strong> to populate the active associate panel.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Live Chat Stream container -->
+                <div id="dynamic-chat-history" class="space-y-4">
+                    <!-- Dynamic interactive messages will be injected here during demo -->
+                </div>
+
+            </div>
+
+            <!-- Preset Clickable Demo Actions (The Magic Buttons for painless presentation) -->
+            <div class="p-3 bg-slate-900/80 border-t border-slate-800">
+                <p class="text-[10px] font-bold tracking-wider text-slate-500 uppercase mb-2">PITCH DEMO TRIGGERS (Click to advance story):</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button id="step1-btn" onclick="runDemoStep1()" class="text-left bg-gradient-to-r from-blue-900/30 to-indigo-900/30 border border-indigo-500/40 hover:border-indigo-400 p-2 rounded-xl transition group">
+                        <span class="block text-[11px] font-bold text-indigo-300">STEP 1: Trigger Compare</span>
+                        <span class="block text-[10px] text-slate-400 group-hover:text-slate-200">Snap & Compare 2 Shoe Photos</span>
+                    </button>
+                    <button id="step2-btn" onclick="runDemoStep2()" class="text-left bg-gradient-to-r from-emerald-900/20 to-teal-900/20 border border-slate-800 hover:border-emerald-500/40 p-2 rounded-xl transition group">
+                        <span class="block text-[11px] font-bold text-emerald-400">STEP 2: Pull Customer Profile</span>
+                        <span class="block text-[10px] text-slate-400 group-hover:text-slate-200">Enter Phone for VIP Dashboard</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bottom Chat Input Bar -->
+            <div class="p-3 bg-slate-950 border-t border-slate-800 flex items-center gap-2">
+                <input id="chat-input" type="text" placeholder="Ask Gemini about active comparisons or profiles..." 
+                       class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                <button onclick="sendUserMessage()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2.5 rounded-xl text-xs transition font-semibold">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- RIGHT PANEL: Dynamic A2UI Dashboard (7 cols) -->
+        <section class="lg:col-span-7 flex flex-col bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden h-[calc(100vh-140px)] min-h-[550px]">
+            
+            <!-- Dashboard Title Banner -->
+            <div class="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <span class="flex h-2.5 w-2.5 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-indigo-500"></span>
+                    </span>
+                    <h2 class="text-xs font-bold tracking-wider uppercase text-slate-400">A2UI Live Console Panel</h2>
+                </div>
+                <div class="flex items-center space-x-1">
+                    <span class="text-[10px] bg-indigo-500/10 text-indigo-400 px-2 py-1 rounded border border-indigo-500/20 uppercase font-mono font-semibold">Active State System</span>
+                </div>
+            </div>
+
+            <!-- Dynamic Dashboard Content Viewport -->
+            <div id="dashboard-viewport" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-6">
+                
+                <!-- Empty State Dashboard (Before phone search / photo comparison) -->
+                <div id="dash-empty-state" class="h-full flex flex-col items-center justify-center text-center p-8 space-y-4">
+                    <div class="w-16 h-16 rounded-full bg-slate-800 flex items-center justify-center text-slate-400">
+                        <i class="fa-solid fa-user-tag text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-semibold text-slate-200">No VIP Profile Loaded Yet</h3>
+                        <p class="text-xs text-slate-400 max-w-sm mx-auto mt-1">
+                            Type a customer phone number in the chat or trigger standard comparison flows to see live UI updates in real-time.
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="runDemoStep1()" class="bg-indigo-600/30 hover:bg-indigo-600/50 border border-indigo-500/50 text-indigo-300 text-xs px-3.5 py-2 rounded-lg transition font-medium">
+                            <i class="fa-solid fa-images mr-1.5"></i> Compare Shoes
+                        </button>
+                        <button onclick="runDemoStep2()" class="bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-500/50 text-emerald-300 text-xs px-3.5 py-2 rounded-lg transition font-medium">
+                            <i class="fa-solid fa-address-card mr-1.5"></i> Load James's Profile
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Container - Hidden by default, unhides via JS -->
+                <div id="dash-active-state" class="hidden space-y-6">
+                    
+                    <!-- Customer Header Profile Bar -->
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div class="flex items-center space-x-3.5">
+                            <div class="relative">
+                                <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-yellow-500 via-orange-500 to-amber-600 p-0.5 shadow-xl">
+                                    <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center text-white font-bold text-lg">
+                                        JJ
+                                    </div>
+                                </div>
+                                <span class="absolute bottom-0 right-0 bg-yellow-500 text-slate-950 text-[9px] font-extrabold px-1 rounded-md uppercase tracking-wide border border-slate-900">VIP</span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="text-base font-bold text-slate-100">James Jones</h3>
+                                    <span class="text-[10px] bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded-full font-semibold border border-indigo-500/30">Marathoner Focus</span>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-0.5">Primary Phone: <span class="text-slate-200 font-mono">617-555-0192</span></p>
+                                <p class="text-[11px] text-indigo-400 font-semibold mt-0.5"><i class="fa-solid fa-award mr-1"></i> Household Category Rank: Top 3% • Endurance Runner</p>
+                            </div>
+                        </div>
+                        <div class="text-left sm:text-right">
+                            <span class="block text-[10px] text-slate-500 uppercase font-semibold">Loyalty Balance</span>
+                            <span class="block text-lg font-bold text-amber-400">12,450 pts</span>
+                            <span class="block text-[11px] text-slate-400">Member Since: 2021</span>
+                        </div>
+                    </div>
+
+                    <!-- Visual Metrics / House of Sports Glyph Chart Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                        
+                        <!-- Household & Glyphs Data Chart (Left) -->
+                        <div class="md:col-span-7 bg-slate-950 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
+                            <div>
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3"><i class="fa-solid fa-chart-simple text-indigo-400 mr-1.5"></i> House of Sports Profiling</h4>
+                                <p class="text-[11px] text-slate-400 mb-4">Visual data tracking user frequency, athletic level, and loyalty value compared to global metrics.</p>
+                            </div>
+                            
+                            <!-- Custom HTML / SVG Glyph Radar Simulation -->
+                            <div class="flex flex-col sm:flex-row items-center justify-between gap-6 my-2">
+                                <!-- The Custom Glyph visual mapping SVG -->
+                                <div class="relative w-36 h-36 flex items-center justify-center">
+                                    <!-- Simple styled concentric circles -->
+                                    <div class="absolute w-36 h-36 rounded-full border border-slate-800/80"></div>
+                                    <div class="absolute w-24 h-24 rounded-full border border-slate-800"></div>
+                                    <div class="absolute w-12 h-12 rounded-full border border-slate-800/60"></div>
+                                    <!-- Static crosshairs -->
+                                    <div class="absolute w-full h-px bg-slate-800/60"></div>
+                                    <div class="absolute h-full w-px bg-slate-800/60"></div>
+                                    
+                                    <!-- Dynamic Polygon for Glyph Visualizing Metrics -->
+                                    <svg class="absolute inset-0 w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                                        <!-- Area path showing points mapping to outer edges -->
+                                        <!-- Center is 50,50 -->
+                                        <!-- Top (Endurance 90%): 10, 50 -->
+                                        <!-- Right (Frequency 75%): 50, 87 -->
+                                        <!-- Bottom (Spend Tier 85%): 92, 50 -->
+                                        <!-- Left (Engagement 60%): 50, 20 -->
+                                        <polygon points="12,50 50,87 90,50 50,22" fill="rgba(99, 102, 241, 0.25)" stroke="#6366f1" stroke-width="2" />
+                                        <!-- Point indicators -->
+                                        <circle cx="12" cy="50" r="3" fill="#6366f1" />
+                                        <circle cx="50" cy="87" r="3" fill="#6366f1" />
+                                        <circle cx="90" cy="50" r="3" fill="#6366f1" />
+                                        <circle cx="50" cy="22" r="3" fill="#6366f1" />
+                                    </svg>
+                                    <span class="absolute top-1 text-[9px] font-bold text-indigo-400 uppercase">Endurance (90%)</span>
+                                    <span class="absolute bottom-1 text-[9px] font-bold text-slate-500 uppercase">Spend (85%)</span>
+                                </div>
+
+                                <!-- Text Legends -->
+                                <div class="flex-1 space-y-2.5 w-full">
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1">
+                                            <span class="text-slate-400">Endurance Score</span>
+                                            <span class="text-slate-200 font-bold">90%</span>
+                                        </div>
+                                        <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                            <div class="bg-indigo-500 h-full rounded-full" style="width: 90%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1">
+                                            <span class="text-slate-400">Visit Frequency</span>
+                                            <span class="text-slate-200 font-bold">75%</span>
+                                        </div>
+                                        <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                            <div class="bg-blue-500 h-full rounded-full" style="width: 75%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1">
+                                            <span class="text-slate-400">Household Basket Size</span>
+                                            <span class="text-slate-200 font-bold">85%</span>
+                                        </div>
+                                        <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                            <div class="bg-teal-500 h-full rounded-full" style="width: 85%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Last 3 Purchases List (Right) -->
+                        <div class="md:col-span-5 bg-slate-950 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
+                            <div>
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3"><i class="fa-solid fa-clock-rotate-left text-indigo-400 mr-1.5"></i> Last 3 Items Purchased</h4>
+                            </div>
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between p-2 rounded-lg bg-slate-900 border border-slate-800/60">
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center text-xs">👟</div>
+                                        <div>
+                                            <p class="text-xs font-semibold text-slate-200">Nike Pegasus 40</p>
+                                            <p class="text-[9px] text-slate-400">May 2025 • Daily Trainer</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-bold text-slate-300">$140</span>
+                                </div>
+                                <div class="flex items-center justify-between p-2 rounded-lg bg-slate-900 border border-slate-800/60">
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center text-xs">🧦</div>
+                                        <div>
+                                            <p class="text-xs font-semibold text-slate-200">Running Socks (3-Pack)</p>
+                                            <p class="text-[9px] text-slate-400">Dec 2025 • Accessories</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-bold text-slate-300">$22</span>
+                                </div>
+                                <div class="flex items-center justify-between p-2 rounded-lg bg-slate-900 border border-slate-800/60">
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center text-xs">🎒</div>
+                                        <div>
+                                            <p class="text-xs font-semibold text-slate-200">Hydration Vest 5L</p>
+                                            <p class="text-[9px] text-slate-400">Mar 2026 • Trail Gear</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-bold text-slate-300">$110</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Interactive Visual Image Comparison Module -->
+                    <div id="photo-compare-module" class="hidden bg-slate-950 p-4 rounded-xl border border-slate-800">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400"><i class="fa-solid fa-camera text-indigo-400 mr-1.5"></i> Gemini In-Store Image Comparison</h4>
+                            <span class="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/20">Analyzed</span>
+                        </div>
+                        
+                        <!-- Two Shoes Showcase -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            
+                            <!-- Product A -->
+                            <div class="p-3 bg-slate-900 rounded-lg border border-slate-800 relative">
+                                <span class="absolute top-2 right-2 bg-indigo-500/20 text-indigo-400 text-[10px] font-bold px-1.5 py-0.5 rounded uppercase">Left Photo</span>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-14 h-14 bg-slate-950 rounded-lg border border-slate-800 flex items-center justify-center text-3xl">👟</div>
+                                    <div>
+                                        <h5 class="text-xs font-bold text-indigo-400">Nike Pegasus 40 (Identified)</h5>
+                                        <p class="text-[10px] text-slate-400 mt-0.5">Category: Daily high-mileage neutral trainer</p>
+                                        <p class="text-[10px] text-slate-300 mt-1"><i class="fa-solid fa-weight-hanging mr-1"></i> Weight: 10.1 oz • Stack: 33mm</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Product B -->
+                            <div class="p-3 bg-slate-900 rounded-lg border border-slate-800 relative">
+                                <span class="absolute top-2 right-2 bg-pink-500/20 text-pink-400 text-[10px] font-bold px-1.5 py-0.5 rounded uppercase">Right Photo</span>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-14 h-14 bg-slate-950 rounded-lg border border-slate-800 flex items-center justify-center text-3xl">🚀</div>
+                                    <div>
+                                        <h5 class="text-xs font-bold text-pink-400">Nike Alphafly 3 (Identified)</h5>
+                                        <p class="text-[10px] text-slate-400 mt-0.5">Category: Elite carbon-plated marathon racer</p>
+                                        <p class="text-[10px] text-slate-300 mt-1"><i class="fa-solid fa-weight-hanging mr-1"></i> Weight: 7.8 oz • Stack: 40mm</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Gemini Image Difference Summary -->
+                        <div class="mt-3 p-3 bg-indigo-950/20 border border-indigo-500/20 rounded-lg text-xs space-y-2">
+                            <span class="font-bold text-indigo-300 text-[11px] block uppercase tracking-wider"><i class="fa-solid fa-binoculars mr-1"></i> Gemini Visual Analysis (Difference Model):</span>
+                            <p class="text-slate-300 leading-relaxed text-[11px]">
+                                "The left model is the user's historical <strong class="text-indigo-400">Pegasus 40</strong> trainer—featuring heavy React foam cushioning built for high-mileage durability. The right model is the <strong class="text-pink-400">Alphafly 3</strong> racing shoe, loaded with super-lightweight ZoomX foam, visible dual Zoom Air pods in the forefoot, and a full-length carbon-fiber flyplate. Key recommendation: Transition customer to Alphafly for the race, keep Pegasus for easy recovery runs."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Real-Time Interactive Recommendation Engine -->
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-4">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                            <div>
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400"><i class="fa-solid fa-tags text-indigo-400 mr-1.5"></i> Associate Recommendation Matrix</h4>
+                                <p class="text-[11px] text-slate-400">Dynamic system updates matching user profile history to available store stock.</p>
+                            </div>
+                            
+                            <!-- Toggle Filter buttons to simulate agent logic -->
+                            <div class="flex bg-slate-900 p-1 rounded-lg border border-slate-800 self-end">
+                                <button onclick="setRecommendationTab('marathon')" id="tab-marathon" class="text-[10px] font-bold px-2.5 py-1 rounded bg-indigo-600 text-white transition">Marathon Day</button>
+                                <button onclick="setRecommendationTab('trainer')" id="tab-trainer" class="text-[10px] font-bold px-2.5 py-1 rounded text-slate-400 hover:text-slate-200 transition">Daily Trainer</button>
+                            </div>
+                        </div>
+
+                        <!-- Recommendation Options Containers -->
+                        <div id="recommendation-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <!-- Dynamic recommendations go here based on tab state -->
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Collaborative Team Notes -->
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400"><i class="fa-solid fa-pen-to-square text-indigo-400 mr-1.5"></i> Associate Collaborative Session Notes</h4>
+                            <span class="text-[10px] text-slate-400 italic">Saved dynamically to BQ</span>
+                        </div>
+                        <textarea id="live-notes-area" rows="2" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 leading-relaxed" placeholder="Type custom customer observations or fit adjustments here..."></textarea>
+                        <div class="flex justify-between items-center">
+                            <p class="text-[10px] text-emerald-400" id="notes-status-text"><i class="fa-solid fa-cloud-arrow-up mr-1"></i> Sync active with Store Associates Floor-Network</p>
+                            <button onclick="saveNoteObservation()" class="bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-semibold px-3 py-1 rounded-lg border border-slate-700 transition">
+                                <i class="fa-solid fa-floppy-disk mr-1"></i> Save Custom Note
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- BOTTOM LINE CTA: One-Line Directive for Associate (Critically important highlight) -->
+                    <div class="bg-gradient-to-r from-indigo-950 via-slate-950 to-indigo-950 p-4 rounded-xl border-2 border-indigo-500/60 shadow-xl shadow-indigo-950/20 pulse-highlight">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-indigo-500 text-slate-950 flex items-center justify-center shrink-0 mt-0.5 font-black text-sm">
+                                <i class="fa-solid fa-lightbulb"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-300"><i class="fa-solid fa-bullseye mr-1.5"></i> Associate Direct Action (Bottom Line)</h4>
+                                <p id="bottom-line-text" class="text-xs font-semibold text-white leading-relaxed mt-1">
+                                    Suggest the Nike Alphafly 3 ($285) for James's upcoming marathon—pointing out how it builds upon his trusted Pegasus 40 shape but elevates energy return to elite racing standards.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- App State Toast Banner -->
+    <div id="toast-message" class="fixed bottom-4 right-4 bg-slate-900 border border-slate-800 px-4 py-3 rounded-xl shadow-2xl text-xs text-slate-200 transform translate-y-24 opacity-0 transition-all duration-300 z-50 flex items-center space-x-2">
+        <i class="fa-solid fa-circle-check text-emerald-500 text-sm"></i>
+        <span id="toast-text">Update Saved</span>
+    </div>
+
+    <script>
+        // Interactive state managers
+        let activeTab = 'marathon';
+        let currentStep = 0; // 0 = empty, 1 = photos compared, 2 = profile loaded
+
+        // Preset data for simulation
+        const recommendations = {
+            marathon: [
+                {
+                    name: "Nike Alphafly 3",
+                    type: "Premium Race Day Plate",
+                    desc: "World-record breaking ZoomX foam with carbon fiber flyplate. Peak economy.",
+                    price: "$285",
+                    icon: "🚀"
+                },
+                {
+                    name: "Nike Vaporfly 3",
+                    type: "High-Response Racer",
+                    desc: "Slightly firmer feel than Alphafly. Ultimate propulsive push.",
+                    price: "$260",
+                    icon: "⚡"
+                }
+            ],
+            trainer: [
+                {
+                    name: "Nike Pegasus Premium",
+                    type: "Max Cushion Support",
+                    desc: "Familiar feel of his previous model but includes visible forefoot Air Zoom unit.",
+                    price: "$180",
+                    icon: "👟"
+                },
+                {
+                    name: "Nike Invincible 3",
+                    type: "Easy Recovery Run",
+                    desc: "Maximum stack of ultra-cushioning ZoomX foam to prevent leg fatigue.",
+                    price: "$190",
+                    icon: "☁️"
+                }
+            ]
+        };
+
+        // Custom Simulated Agent dialogue replies to mimic step-by-step UI actions
+        const demoReplies = [
+            // Step 1: Photos compared
+            {
+                user: "Comparing standard customer shoe (left) against potential target racer (right)...",
+                agent: `<strong>Comparison Triggered:</strong> Photo uploaded of <strong>Product A (Nike Pegasus 40)</strong> and <strong>Product B (Nike Alphafly 3)</strong>.
+                        <br/><br/>
+                        Analyzing differences... Pegasus 40 is a structured daily trainer built with dual Zoom Air units and React foam. The Alphafly 3 is a carbon-plated marathon racer containing premium ZoomX foam and two specialized Zoom Air pods in the forefoot.
+                        <br/><br/>
+                        <span class="text-indigo-400 font-bold"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> VIP suggestion:</span> This looks like an upgrade from daily training to race-day pacing. Recommend the Alphafly 3.`
+            },
+            // Step 2: Customer Profile lookup
+            {
+                user: "Retrieving VIP customer data for phone number: <strong>617-555-0192</strong>...",
+                agent: `<strong>Profile Found:</strong> James Jones (Tier: VIP Marathoner).
+                        <br/><br/>
+                        <strong>Insight:</strong> James Jones has bought Pegasus models dating back to 2021. He represents high visit frequency. BigQuery analytics tags him with extreme endurance scores (top 3% of our regional runners).
+                        <br/><br/>
+                        <span class="text-emerald-400 font-bold"><i class="fa-solid fa-badge-percent mr-1 text-xs"></i> Pitch Guidance:</span> Talk about high energy return to ease his marathon transition.`
+            }
+        ];
+
+        // On window load - load initial recommendation table
+        window.onload = function() {
+            renderRecommendations();
+        };
+
+        // Render target elements dynamically
+        function renderRecommendations() {
+            const container = document.getElementById('recommendation-list');
+            container.innerHTML = '';
+            
+            const list = recommendations[activeTab];
+            list.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "p-3 bg-slate-900 rounded-lg border border-slate-800 hover:border-slate-700 transition flex items-center justify-between";
+                card.innerHTML = `
+                    <div class="flex items-center space-x-2.5">
+                        <div class="w-9 h-9 bg-slate-950 rounded flex items-center justify-center text-lg">${item.icon}</div>
+                        <div>
+                            <p class="text-xs font-semibold text-slate-100">${item.name}</p>
+                            <p class="text-[9px] text-indigo-300 uppercase tracking-wider font-semibold">${item.type}</p>
+                            <p class="text-[10px] text-slate-400 leading-snug mt-0.5">${item.desc}</p>
+                        </div>
+                    </div>
+                    <div class="text-right shrink-0 ml-2">
+                        <span class="block text-xs font-bold text-slate-200">${item.price}</span>
+                        <button onclick="simulateAddPurchase('${item.name}')" class="mt-1 text-[9px] bg-indigo-600/30 text-indigo-300 border border-indigo-500/20 px-2 py-0.5 rounded hover:bg-indigo-600 hover:text-white transition">Suggest</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Handle recommendation toggle selection
+        function setRecommendationTab(tab) {
+            activeTab = tab;
+            document.getElementById('tab-marathon').className = tab === 'marathon' ? "text-[10px] font-bold px-2.5 py-1 rounded bg-indigo-600 text-white transition" : "text-[10px] font-bold px-2.5 py-1 rounded text-slate-400 hover:text-slate-200 transition";
+            document.getElementById('tab-trainer').className = tab === 'trainer' ? "text-[10px] font-bold px-2.5 py-1 rounded bg-indigo-600 text-white transition" : "text-[10px] font-bold px-2.5 py-1 rounded text-slate-400 hover:text-slate-200 transition";
+            
+            renderRecommendations();
+            showToast("Updated Associate recommendation context to: " + tab.toUpperCase());
+        }
+
+        // Show toast dialog
+        function showToast(message) {
+            const toast = document.getElementById('toast-message');
+            document.getElementById('toast-text').innerText = message;
+            toast.className = "fixed bottom-4 right-4 bg-slate-900 border border-slate-800 px-4 py-3 rounded-xl shadow-2xl text-xs text-slate-200 transform translate-y-0 opacity-100 transition-all duration-300 z-50 flex items-center space-x-2";
+            setTimeout(() => {
+                toast.className = "fixed bottom-4 right-4 bg-slate-900 border border-slate-800 px-4 py-3 rounded-xl shadow-2xl text-xs text-slate-200 transform translate-y-24 opacity-0 transition-all duration-300 z-50 flex items-center space-x-2";
+            }, 3000);
+        }
+
+        // Run step 1 demo action (compare photos)
+        function runDemoStep1() {
+            // Check if step already done to maintain smooth flow
+            if (currentStep >= 1) {
+                showToast("Photo comparison is already loaded.");
+                return;
+            }
+
+            // Append user msg to agent feed
+            appendChatMessage(demoReplies[0].user, 'user');
+
+            // Simulate slight delay to make Agent intelligence look real
+            setTimeout(() => {
+                appendChatMessage(demoReplies[0].agent, 'agent');
+                
+                // Show dashboard elements
+                document.getElementById('dash-empty-state').className = "hidden";
+                document.getElementById('dash-active-state').className = "space-y-6";
+                document.getElementById('photo-compare-module').className = "bg-slate-950 p-4 rounded-xl border border-slate-800 block";
+                
+                // Set notes text to match first step
+                document.getElementById('live-notes-area').value = "Customer prefers Pegasus fit history but requires carbon propulsion stack for upcoming marathon goal.";
+                document.getElementById('bottom-line-text').innerText = "Direct comparative visual suggests Alphafly 3 fits his stride but dramatically ups racing economy. Pitch carbon integration!";
+                
+                currentStep = 1;
+                showToast("Comparison Shopping Agent output received.");
+            }, 800);
+        }
+
+        // Run step 2 demo action (phone search)
+        function runDemoStep2() {
+            if (currentStep < 1) {
+                // Instantly fast track through step 1 so UI state doesn't break
+                runDemoStep1();
+                setTimeout(() => {
+                    runDemoStep2();
+                }, 1000);
+                return;
+            }
+
+            if (currentStep >= 2) {
+                showToast("James's profile is already active.");
+                return;
+            }
+
+            appendChatMessage(demoReplies[1].user, 'user');
+
+            setTimeout(() => {
+                appendChatMessage(demoReplies[1].agent, 'agent');
+                
+                // Update final recommendation notes and status text
+                document.getElementById('live-notes-area').value = "VIP James Jones. Training for first marathon. Likes heavy durability for long road runs, wants carbon plates for race day.";
+                document.getElementById('bottom-line-text').innerText = "Suggest the Alphafly 3 racer ($285) to optimize his 90% endurance capacity, and couple it with custom Pegasus training recovery options.";
+                
+                currentStep = 2;
+                showToast("VIP Profile Dashboard Connected Successfully.");
+            }, 800);
+        }
+
+        // Append custom bubble to chat history list
+        function appendChatMessage(text, sender) {
+            const feed = document.getElementById('dynamic-chat-history');
+            const container = document.createElement('div');
+            container.className = "space-y-1";
+            
+            if (sender === 'user') {
+                container.innerHTML = `
+                    <div class="flex justify-end">
+                        <div class="bg-indigo-600 text-white p-3 rounded-2xl rounded-tr-none max-w-[85%] text-xs">
+                            <p>${text}</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 rounded-full bg-indigo-900/40 border border-indigo-500/20 flex items-center justify-center shrink-0 mt-0.5">
+                            <span class="text-xs text-indigo-400 font-bold">GE</span>
+                        </div>
+                        <div class="bg-slate-900/90 border border-indigo-500/30 p-3 rounded-2xl rounded-tl-none max-w-[85%]">
+                            <p class="text-slate-200 leading-relaxed text-xs">${text}</p>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            feed.appendChild(container);
+            
+            // Auto scroll container
+            const chatBox = document.getElementById('chat-feed');
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // Handle manually typed search bar queries
+        function sendUserMessage() {
+            const input = document.getElementById('chat-input');
+            const query = input.value.trim();
+            if (!query) return;
+
+            // Display message
+            appendChatMessage(query, 'user');
+            input.value = '';
+
+            // Smart logic check
+            setTimeout(() => {
+                let response = "";
+                if (query.includes("617") || query.includes("phone") || query.includes("customer") || query.includes("Vance")) {
+                    runDemoStep2();
+                } else if (query.includes("compare") || query.includes("photo") || query.includes("shoes")) {
+                    runDemoStep1();
+                } else {
+                    response = `I analyzed your question: "${query}". I'm actively synced with the live A2UI dashboard panel on the right. You can trigger the specific demo steps using the 'PITCH DEMO TRIGGERS' shortcuts below to load the complete profile!`;
+                    appendChatMessage(response, 'agent');
+                }
+            }, 600);
+        }
+
+        // Save Note observation
+        function saveNoteObservation() {
+            const note = document.getElementById('live-notes-area').value;
+            const statusText = document.getElementById('notes-status-text');
+            
+            statusText.innerHTML = `<i class="fa-solid fa-arrows-rotate animate-spin text-indigo-400"></i> Syncing update to BigQuery...`;
+            
+            setTimeout(() => {
+                statusText.innerHTML = `<i class="fa-solid fa-cloud-arrow-up text-emerald-400"></i> BQ Synced: "${note.substring(0, 30)}..."`;
+                showToast("Collaborative floor notes saved and broadcasted.");
+            }, 1000);
+        }
+
+        // Trigger Suggest action item
+        function simulateAddPurchase(name) {
+            showToast(`Added ${name} directly to James's live shopping card recommendations.`);
+            document.getElementById('bottom-line-text').innerText = `Associate Action: Direct James to fitting area to test the ${name}. Use high energy output metrics of his Pegasus history to secure confidence!`;
+        }
+
+        // Reset sandbox to step zero
+        function triggerDemoReset() {
+            currentStep = 0;
+            document.getElementById('dynamic-chat-history').innerHTML = '';
+            document.getElementById('dash-empty-state').className = "h-full flex flex-col items-center justify-center text-center p-8 space-y-4";
+            document.getElementById('dash-active-state').className = "hidden";
+            document.getElementById('photo-compare-module').className = "hidden";
+            document.getElementById('chat-input').value = '';
+            showToast("Demo story has been reset to base state.");
+        }
+    </script>
+</body>
+</html>
